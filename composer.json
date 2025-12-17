@@ -1,0 +1,22 @@
+{
+    "name": "dmytrii-lukiashchenko/rejuvenate",
+    "description": "Code Migration Framework",
+    "minimum-stability": "stable",
+    "require": {
+        "php": ">=8.4",
+        "symfony/dependency-injection": "^8.0",
+        "symfony/filesystem": "^8.0",
+        "symfony/finder": "^8.0",
+        "symfony/config": "^8.0"
+    },
+    "autoload": {
+      "psr-4": {
+        "Rejuvenate\\": "src/",
+        "RejuvenateTest\\": "tests/"
+      }
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12",
+        "mikey179/vfsstream": "^1.6"
+    }
+}
