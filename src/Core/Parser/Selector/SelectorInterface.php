@@ -3,7 +3,6 @@
 namespace Rejuvenate\Core\Parser\Selector;
 
 use Rejuvenate\Core\Finder\Structure\File;
-use Rejuvenate\Core\Parser\Selector\Structure\SelectorResult;
 use Rejuvenate\Core\Parser\Selector\Structure\SelectorResultCollection;
 use Rejuvenate\Core\Parser\Selector\Structure\SelectorSearch;
 

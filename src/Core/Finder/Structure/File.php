@@ -19,6 +19,13 @@ class File
         $this->oldContent = $this->content;
     }
 
+    public static function create(string $path, string $fileName, string $content = ""): File
+    {
+        if (!is_dir($path)) mkdir($path, 0777, true);
+        file_put_contents($path . "/" . $fileName, $content);
+        return new self(new \SplFileInfo($path . "/" . $fileName));
+    }
+
     public function getName(): string
     {
         return $this->name;
