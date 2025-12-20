@@ -6,7 +6,7 @@ use Rejuvenate\Core\CollectionAccessorInterface;
 use Rejuvenate\Core\Finder\Structure\File;
 use Rejuvenate\Core\Parser\Pattern\Matcher\MatcherInterface;
 
-class ParserResultCollection implements ParserResultCollectionInterface, CollectionAccessorInterface
+class ParserResultCollection implements ParserResultCollectionInterface
 {
     /** @var array<string, ParserResult>  */
     private array $results = [];
