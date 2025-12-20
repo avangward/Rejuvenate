@@ -1,7 +1,9 @@
 {
-    "name": "dmytrii-lukiashchenko/rejuvenate",
-    "description": "Code Migration Framework",
+    "name": "avangward/rejuvenate",
+    "description": "PHP Code Migration Framework",
     "minimum-stability": "stable",
+    "type": "library",
+    "license": "MIT",
     "require": {
         "php": ">=8.4",
         "symfony/dependency-injection": "^8.0",
@@ -12,7 +14,6 @@
     "autoload": {
       "psr-4": {
         "Rejuvenate\\": "src/",
-        "RejuvenateTest\\": "tests/"
       }
     },
     "require-dev": {

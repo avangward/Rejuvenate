@@ -12,8 +12,7 @@ class AbstractContainerBuilder extends ContainerBuilder implements ContainerBuil
 {
     public function addExtension(string $location, string $config, string $compilerPassClass, string $fileFormat = "php"): void
     {
-        $loader = $this->getLoader($location, $fileFormat);
-        $loader->load($config);
+        $this->getLoader($location, $fileFormat)->load($config);
 
         $this->addCompilerPass(new $compilerPassClass());
     }
