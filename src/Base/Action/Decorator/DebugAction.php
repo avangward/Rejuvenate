@@ -2,11 +2,11 @@
 
 namespace Rejuvenate\Base\Action\Decorator;
 
-use Rejuvenate\Core\Action\AbstractAction;
+use Rejuvenate\Core\Action\ActionInterface;
 use Rejuvenate\Core\FileEditor\FileEditorInterface;
 use Rejuvenate\Core\FileEditor\Parser\ParserFileEditorInterface;
 
-class DebugAction extends AbstractAction
+class DebugAction implements ActionInterface
 {
     public function __construct(
         private readonly AbstractAction|null $decorator = null,

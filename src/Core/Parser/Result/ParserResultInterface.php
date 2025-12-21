@@ -9,4 +9,5 @@ interface ParserResultInterface
     public function getTrimContentLine(): string;
     public function getMatch(): string;
     public function getRegex(): string;
+    public function useMatchSpacing(string $for): string;
 }

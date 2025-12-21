@@ -2,18 +2,18 @@
 
 namespace Rejuvenate\Base\Action\Decorator;
 
-use Rejuvenate\Core\Action\AbstractAction;
+use Rejuvenate\Core\Action\ActionInterface;
 use Rejuvenate\Core\FileEditor\FileEditorInterface;
 
-class OnceAction extends AbstractAction
+class OnceAction implements ActionInterface
 {
-    public function __construct(private readonly AbstractAction $decorator) {}
+    public function __construct(private readonly ActionInterface $decorate) {}
 
     public function execute(FileEditorInterface $editor): void
     {
         $content = $editor->getFile()->getStringContent();
 
-        $this->decorator->execute($editor);
+        $this->decorate->execute($editor);
 
         $changedContent = $editor->getLastOperation();
 

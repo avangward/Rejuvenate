@@ -69,7 +69,8 @@ abstract class AbstractFileEditor implements FileEditorInterface
     public function add(int $line, string $content): FileEditorInterface
     {
         $fileContent = $this->file->getContent();
-        array_splice($fileContent, $line + $this->lineOffset++, 0, explode("\n", $content));
+        array_splice($fileContent, $line + $this->lineOffset, 0, explode("\n", $content));
+        $this->lineOffset += count(explode("\n", $content));
         $this->file->setContent($fileContent);
 
         $this->lastOperation = new FileEditorOperation($line + $this->lineOffset, $content, "add");
@@ -165,5 +166,10 @@ abstract class AbstractFileEditor implements FileEditorInterface
     public function getLastOperation(): FileEditorOperation|null
     {
         return $this->lastOperation;
+    }
+
+    public function getOffSet(): int
+    {
+        return $this->lineOffset;
     }
 }

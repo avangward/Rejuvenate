@@ -2,10 +2,10 @@
 
 namespace Rejuvenate\Base\Action\Add;
 
-use Rejuvenate\Core\Action\AbstractAction;
+use Rejuvenate\Core\Action\ActionInterface;
 use Rejuvenate\Core\FileEditor\FileEditorInterface;
 
-class AddToTailAction extends AbstractAction
+class AddToTailAction implements ActionInterface
 {
     public function __construct(private readonly string $content) { }
 

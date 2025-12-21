@@ -11,7 +11,7 @@ abstract class AbstractPattern implements PatternInterface
     private MatcherInterface $matcher;
     private array $actions = [];
     /** @param ActionInterface[] $actions */
-    public function __construct(MatcherInterface|string $matcher, array|ActionInterface $actions) {
+    public function __construct(MatcherInterface|string $matcher, ActionInterface|array $actions) {
         $this->matcher = $this->convertToMatcher($matcher);
         $this->actions = $this->convertToActions($actions);
     }

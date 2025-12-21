@@ -44,4 +44,9 @@ class ParserResult implements ParserResultInterface
     {
         return trim($this->contentLine);
     }
+
+    public function useMatchSpacing(string $for): string
+    {
+        return str_repeat(" ", strspn($this->getContentLine(), " ")).$for;
+    }
 }

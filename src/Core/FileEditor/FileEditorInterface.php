@@ -16,4 +16,5 @@ interface FileEditorInterface extends FileEditorLineMethodsInterface
     public function saveIn(string $path): File;
     public function has(string $content): bool;
     public function getLastOperation(): FileEditorOperation|null;
+    public function getOffSet(): int;
 }
