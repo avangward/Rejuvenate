@@ -51,7 +51,9 @@ abstract class AbstractParser implements ParserInterface
 
         $resultCollection = new ParserResultCollection($file, new Matcher($rex));
         foreach ($matches[0] as $match) {
-            $resultCollection->add(new ParserResult((array)$match, $file, $rex));
+            if ($match[0] && $match[0] != "") {
+                $resultCollection->add(new ParserResult((array)$match, $file, $rex));
+            }
         }
 
         return $resultCollection;
