@@ -7,18 +7,13 @@ use Rejuvenate\Core\Finder\Structure\File;
 class ParserResult implements ParserResultInterface
 {
     private string $match;
-    private int $offSet;
     private int $line;
     private string $contentLine;
     private string $regex;
-    public function __construct(array $match, File $file, string $regex) {
-
-        $this->offSet = $match[1];
+    public function __construct(array $match, File $file, string $regex, int $line) {
         $this->match = $match[0];
-
         $this->regex = $regex;
-
-        $this->line = substr_count($file->getStringContent(), "\n", 0, $this->offSet) + 1;
+        $this->line = $line;
 
         $lines = $file->getContent();
         $lineNumber = $this->line - 1;
@@ -43,11 +38,6 @@ class ParserResult implements ParserResultInterface
     public function getMatch(): string
     {
         return $this->match;
-    }
-
-    public function getOffSet(): int
-    {
-        return $this->offSet;
     }
 
     public function getTrimContentLine(): string

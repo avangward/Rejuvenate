@@ -8,6 +8,5 @@ interface ParserResultInterface
     public function getContentLine(): string;
     public function getTrimContentLine(): string;
     public function getMatch(): string;
-    public function getOffSet(): int;
     public function getRegex(): string;
 }

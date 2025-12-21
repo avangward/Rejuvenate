@@ -45,16 +45,17 @@ abstract class AbstractParser implements ParserInterface
 
     public function parseOne(string $rex, File $file): ?ParserResultCollectionInterface
     {
-        preg_match_all($rex, $file->getStringContent(), $matches, PREG_OFFSET_CAPTURE );
-
-        if (empty($matches[0])) return null;
-
         $resultCollection = new ParserResultCollection($file, new Matcher($rex));
-        foreach ($matches[0] as $match) {
-            if ($match[0] && $match[0] != "") {
-                $resultCollection->add(new ParserResult((array)$match, $file, $rex));
+        foreach ($file->getContent() as $line => $fileLine) {
+            preg_match_all($rex, $fileLine, $matches, PREG_OFFSET_CAPTURE );
+            if (empty($matches[0])) continue;
+
+            foreach ($matches[0] as $match) {
+                $resultCollection->add(new ParserResult((array)$match, $file, $rex, $line + 1));
             }
         }
+
+        if ($resultCollection->count() == 0) return null;
 
         return $resultCollection;
     }

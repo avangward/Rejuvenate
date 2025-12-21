@@ -1,7 +1,7 @@
 /tests
 /composer.lock
 /main.php
-/src/Twig
+/src/Shopware
 /vendor
 /.idea
 /folder

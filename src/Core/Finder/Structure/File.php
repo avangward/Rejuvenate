@@ -8,7 +8,6 @@ class File
     private string $extension;
     private string $path;
     private array $content;
-    private array $oldContent;
 
     public function __construct(\SplFileInfo $file) {
         $this->name = $file->getFilename();
@@ -16,7 +15,6 @@ class File
         $this->path = $file->getRealPath() ? $file->getRealPath() :  $file->getPathname();
 
         $this->content = explode("\n", file_get_contents($this->path));
-        $this->oldContent = $this->content;
     }
 
     public static function create(string $path, string $fileName, string $content = ""): File
@@ -29,16 +27,6 @@ class File
     public function getName(): string
     {
         return $this->name;
-    }
-
-    public function setOldContent(array $content): void
-    {
-        $this->oldContent = $content;
-    }
-
-    public function getOldContent(): array
-    {
-        return $this->oldContent;
     }
 
     public function getPath(): string
@@ -74,7 +62,6 @@ class File
 
     public function revert(): void
     {
-        $this->content = $this->oldContent;
-        file_put_contents($this->path, implode("\n", $this->oldContent));
+        $this->content = explode("\n", file_get_contents($this->path));
     }
 }

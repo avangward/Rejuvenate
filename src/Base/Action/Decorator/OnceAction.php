@@ -12,7 +12,6 @@ class OnceAction extends AbstractAction
     public function execute(FileEditorInterface $editor): void
     {
         $content = $editor->getFile()->getStringContent();
-        $contentArray = $editor->getFile()->getContent();
 
         $this->decorator->execute($editor);
 
@@ -20,7 +19,7 @@ class OnceAction extends AbstractAction
 
         if ($changedContent) {
             if (str_contains($content, $changedContent->getContent())) {
-                $editor->getFile()->setContent($contentArray);
+                $editor->getFile()->revert();
             }
         }
     }
